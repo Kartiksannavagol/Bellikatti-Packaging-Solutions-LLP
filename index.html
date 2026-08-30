@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bellikatti Packaging Solutions LLP | Belagavi</title>
+<meta name="description" content="Durable, cost-effective & eco-friendly packaging solutions from Belagavi, Karnataka. Pizza boxes, mailer boxes, corrugated boxes & more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --navy:#1D4E89;
+    --navy-dark:#123A66;
+    --navy-darker:#0C2A4A;
+    --kraft:#B98C4C;
+    --kraft-dark:#96702F;
+    --kraft-light:#E9C88E;
+    --paper:#F7EFE0;
+    --ink:#242220;
+    --ink-soft:#5B564E;
+    --white:#FFFFFF;
+    --line:#E7DFCE;
+    --radius:10px;
+    --shadow:0 8px 24px rgba(18,58,102,0.12);
+    --shadow-sm:0 2px 8px rgba(18,58,102,0.10);
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Poppins',sans-serif;
+    color:var(--navy-darker);
+    margin:0 0 .5em;
+    line-height:1.2;
+  }
+  p{margin:0 0 1em;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  ul{margin:0;padding:0;list-style:none;}
+  button, input, textarea{font-family:inherit;font-size:16px;}
+  .container{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 20px;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    font-size:.78rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--kraft-dark);
+    margin-bottom:10px;
+  }
+  .section{ padding:56px 0; }
+  .section-title{ font-size:1.7rem; margin-bottom:10px; }
+  .section-sub{ color:var(--ink-soft); max-width:60ch; margin-bottom:32px; font-size:1.02rem; }
+
+  /* Corrugated flute divider - signature element mimicking cardboard edge */
+  .flute-divider{
+    display:block;
+    width:100%;
+    height:26px;
+    line-height:0;
+  }
+  .flute-divider svg{ width:100%; height:100%; display:block; }
+
+  /* Buttons - min 44px tap target */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    min-height:48px;
+    padding:12px 26px;
+    border-radius:6px;
+    font-weight:700;
+    font-size:1rem;
+    border:2px solid transparent;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    white-space:nowrap;
+  }
+  .btn:active{ transform:scale(.97); }
+  .btn-kraft{
+    background:var(--kraft);
+    color:var(--white);
+    box-shadow:var(--shadow-sm);
+  }
+  .btn-kraft:hover{ background:var(--kraft-dark); }
+  .btn-outline{
+    background:transparent;
+    border-color:rgba(255,255,255,.7);
+    color:var(--white);
+  }
+  .btn-outline:hover{ background:rgba(255,255,255,.12); }
+  .btn-navy{
+    background:var(--navy);
+    color:var(--white);
+  }
+  .btn-navy:hover{ background:var(--navy-dark); }
+  .btn-block{ width:100%; }
+
+  /* ============ NAVBAR ============ */
+  .navbar{
+    position:sticky;
+    top:0;
+    z-index:200;
+    background:var(--white);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding:0 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    min-height:64px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    color:var(--navy-darker);
+    font-size:1.05rem;
+  }
+  .brand-mark{
+    width:40px;height:40px;
+    border-radius:8px;
+    background:linear-gradient(135deg,var(--navy),var(--navy-dark));
+    color:var(--kraft-light);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Poppins',sans-serif;
+    font-weight:800;
+    font-size:1.05rem;
+    flex-shrink:0;
+    box-shadow:inset 0 0 0 2px rgba(185,140,76,.5);
+  }
+  .brand-text{ display:flex; flex-direction:column; line-height:1.15; }
+  .brand-text small{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:.68rem;
+    letter-spacing:.06em;
+    color:var(--kraft-dark);
+    text-transform:uppercase;
+  }
+  .nav-links{
+    display:none;
+    align-items:center;
+    gap:28px;
+    font-weight:600;
+    font-size:.95rem;
+  }
+  .nav-links a{ padding:10px 2px; color:var(--navy-darker); position:relative; }
+  .nav-links a:hover{ color:var(--kraft-dark); }
+  .nav-cta{ display:none; }
+  .hamburger{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:5px;
+    width:44px;
+    height:44px;
+    background:transparent;
+    border:none;
+    cursor:pointer;
+    padding:0;
+  }
+  .hamburger span{
+    display:block;
+    height:2.5px;
+    width:24px;
+    background:var(--navy-darker);
+    margin:0 auto;
+    transition:transform .25s ease, opacity .25s ease;
+    border-radius:2px;
+  }
+  .hamburger.open span:nth-child(1){ transform:translateY(7.5px) rotate(45deg); }
+  .hamburger.open span:nth-child(2){ opacity:0; }
+  .hamburger.open span:nth-child(3){ transform:translateY(-7.5px) rotate(-45deg); }
+
+  .mobile-menu{
+    max-height:0;
+    overflow:hidden;
+    background:var(--white);
+    border-bottom:1px solid var(--line);
+    transition:max-height .3s ease;
+  }
+  .mobile-menu.open{ max-height:340px; }
+  .mobile-menu ul{ padding:8px 20px 18px; }
+  .mobile-menu a{
+    display:block;
+    padding:14px 4px;
+    font-weight:600;
+    font-size:1.05rem;
+    border-bottom:1px solid var(--line);
+    color:var(--navy-darker);
+  }
+  .mobile-menu li:last-child a{ border-bottom:none; }
+
+  /* ============ HERO ============ */
+  .hero{
+    position:relative;
+    color:var(--white);
+    background:
+      linear-gradient(180deg, rgba(12,42,74,.85), rgba(18,58,102,.92)),
+      url('https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1400&q=60') center/cover no-repeat;
+    padding:64px 0 76px;
+  }
+  .hero-inner{ max-width:640px; }
+  .hero h1{
+    color:var(--white);
+    font-size:2.05rem;
+    margin-bottom:14px;
+  }
+  .hero .tagline{
+    font-size:1.08rem;
+    color:var(--kraft-light);
+    font-weight:600;
+    margin-bottom:18px;
+  }
+  .hero p.desc{
+    color:rgba(255,255,255,.88);
+    font-size:1rem;
+    margin-bottom:28px;
+  }
+  .hero-actions{ display:flex; flex-wrap:wrap; gap:14px; }
+  .hero-badge-row{
+    display:flex; gap:10px; flex-wrap:wrap;
+    margin-top:30px;
+  }
+  .hero-badge{
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.25);
+    border-radius:999px;
+    padding:8px 14px;
+    font-size:.82rem;
+    font-weight:600;
+    color:var(--white);
+  }
+
+  /* ============ ABOUT ============ */
+  .about-wrap{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:28px;
+    align-items:center;
+  }
+  .about-img{
+    position:relative;
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .about-img img{ width:100%; height:260px; object-fit:cover; }
+  .since-badge{
+    position:absolute;
+    bottom:14px; left:14px;
+    background:var(--kraft);
+    color:var(--white);
+    padding:10px 16px;
+    border-radius:8px;
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    font-size:.85rem;
+    box-shadow:var(--shadow-sm);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    line-height:1.2;
+  }
+  .since-badge b{ font-size:1.3rem; }
+  .about-text p{ color:var(--ink-soft); font-size:1.02rem; }
+
+  /* ============ PRODUCTS ============ */
+  .product-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:22px;
+  }
+  .product-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:var(--shadow-sm);
+    display:flex;
+    flex-direction:column;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .product-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); }
+  .product-img{
+    aspect-ratio:4/3;
+    width:100%;
+    object-fit:cover;
+    background:var(--paper);
+  }
+  .product-body{
+    padding:16px 18px 18px;
+    display:flex;
+    flex-direction:column;
+    flex:1;
+  }
+  .product-body h3{
+    font-size:1.05rem;
+    margin-bottom:4px;
+  }
+  .product-desc{
+    font-size:.88rem;
+    color:var(--ink-soft);
+    margin-bottom:12px;
+    flex:1;
+  }
+  .product-price{
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    color:var(--navy);
+    font-size:1.05rem;
+    margin-bottom:14px;
+  }
+  .product-price span{
+    font-size:.78rem;
+    font-weight:500;
+    color:var(--ink-soft);
+    font-family:'Inter',sans-serif;
+  }
+
+  /* ============ WHY CHOOSE US ============ */
+  .features-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+  .feature-card{
+    background:var(--paper);
+    border-radius:var(--radius);
+    padding:26px 22px;
+    text-align:left;
+    border:1px solid var(--line);
+  }
+  .feature-icon{
+    width:52px; height:52px;
+    border-radius:12px;
+    background:var(--navy);
+    color:var(--kraft-light);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:16px;
+  }
+  .feature-icon svg{ width:26px; height:26px; }
+  .feature-card h3{ font-size:1.05rem; margin-bottom:6px; }
+  .feature-card p{ color:var(--ink-soft); font-size:.94rem; margin:0; }
+
+  /* ============ TESTIMONIALS ============ */
+  .testimonial-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:20px;
+  }
+  .testimonial-card{
+    background:var(--navy-darker);
+    color:var(--white);
+    border-radius:var(--radius);
+    padding:26px 22px;
+    position:relative;
+  }
+  .testimonial-card .quote-mark{
+    font-family:'Poppins',sans-serif;
+    font-size:2.6rem;
+    color:var(--kraft);
+    line-height:1;
+    display:block;
+    margin-bottom:6px;
+  }
+  .testimonial-card p.quote{
+    font-size:.98rem;
+    color:rgba(255,255,255,.92);
+    margin-bottom:16px;
+  }
+  .testimonial-author{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:.88rem;
+  }
+  .avatar{
+    width:38px;height:38px;
+    border-radius:50%;
+    background:var(--kraft);
+    color:var(--white);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;
+    font-family:'Poppins',sans-serif;
+    flex-shrink:0;
+  }
+  .stars{ color:var(--kraft-light); font-size:.85rem; letter-spacing:2px; }
+
+  /* ============ CONTACT ============ */
+  .contact-wrap{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:28px;
+  }
+  .contact-info-card{
+    background:var(--paper);
+    border-radius:var(--radius);
+    padding:22px;
+    border:1px solid var(--line);
+  }
+  .contact-info-card h3{ font-size:1.1rem; margin-bottom:14px; }
+  .info-row{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+    margin-bottom:16px;
+    font-size:.95rem;
+  }
+  .info-row:last-child{ margin-bottom:0; }
+  .info-icon{
+    width:38px;height:38px;
+    border-radius:8px;
+    background:var(--navy);
+    color:var(--kraft-light);
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .info-icon svg{ width:18px;height:18px; }
+  .info-row a.phone-link{
+    color:var(--navy);
+    font-weight:700;
+  }
+  .map-frame{
+    width:100%;
+    border:0;
+    border-radius:var(--radius);
+    min-height:220px;
+    margin-top:18px;
+    box-shadow:var(--shadow-sm);
+  }
+  .form-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:var(--shadow-sm);
+  }
+  .form-card h3{ font-size:1.1rem; margin-bottom:16px; }
+  .field{ margin-bottom:16px; }
+  .field label{
+    display:block;
+    font-size:.85rem;
+    font-weight:600;
+    margin-bottom:6px;
+    color:var(--navy-darker);
+  }
+  .field input, .field select, .field textarea{
+    width:100%;
+    min-height:48px;
+    padding:12px 14px;
+    border:1.5px solid var(--line);
+    border-radius:6px;
+    font-size:1rem;
+    color:var(--ink);
+    background:var(--white);
+    transition:border-color .15s ease;
+  }
+  .field textarea{ min-height:100px; resize:vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none;
+    border-color:var(--navy);
+    box-shadow:0 0 0 3px rgba(29,78,137,.15);
+  }
+  .form-note{ font-size:.8rem; color:var(--ink-soft); margin-top:10px; text-align:center; }
+
+  /* ============ FOOTER ============ */
+  footer{
+    background:var(--navy-darker);
+    color:rgba(255,255,255,.85);
+    padding:44px 0 100px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:28px;
+  }
+  .footer-brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:12px;
+  }
+  footer h4{
+    color:var(--kraft-light);
+    font-size:.95rem;
+    margin-bottom:12px;
+  }
+  footer p, footer address{ font-size:.9rem; font-style:normal; line-height:1.7; color:rgba(255,255,255,.75); }
+  .social-row{ display:flex; gap:10px; margin-top:14px; }
+  .social-row a{
+    width:40px;height:40px;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    display:flex;align-items:center;justify-content:center;
+    border:1px solid rgba(255,255,255,.18);
+    transition:background .15s ease;
+  }
+  .social-row a:hover{ background:var(--kraft); }
+  .social-row svg{ width:18px;height:18px; }
+  .footer-bottom{
+    max-width:var(--maxw);
+    margin:32px auto 0;
+    padding:18px 20px 0;
+    border-top:1px solid rgba(255,255,255,.12);
+    font-size:.8rem;
+    color:rgba(255,255,255,.55);
+    text-align:center;
+  }
+
+  /* ============ MOBILE STICKY BOTTOM BAR ============ */
+  .mobile-sticky-bar{
+    position:fixed;
+    left:0; right:0; bottom:0;
+    z-index:300;
+    display:flex;
+    gap:10px;
+    padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:var(--white);
+    border-top:1px solid var(--line);
+    box-shadow:0 -6px 18px rgba(0,0,0,.08);
+  }
+  .mobile-sticky-bar a{
+    flex:1;
+    min-height:48px;
+  }
+  .sticky-call{ background:var(--navy); color:var(--white); }
+  .sticky-whatsapp{ background:#25D366; color:var(--white); }
+
+  /* ============ RESPONSIVE BREAKPOINTS ============ */
+
+  /* >= 480px : small phones -> larger phones */
+  @media (min-width:480px){
+    .hero h1{ font-size:2.3rem; }
+    .product-grid{ grid-template-columns:repeat(2,1fr); }
+    .features-grid{ grid-template-columns:repeat(2,1fr); }
+    .testimonial-grid{ grid-template-columns:repeat(2,1fr); }
+  }
+
+  /* >= 768px : tablet */
+  @media (min-width:768px){
+    .nav-links{ display:flex; }
+    .nav-cta{ display:inline-flex; }
+    .hamburger{ display:none; }
+    .mobile-menu{ display:none; }
+    .mobile-sticky-bar{ display:none; }
+
+    .section{ padding:80px 0; }
+    .section-title{ font-size:2.1rem; }
+
+    .hero{ padding:100px 0 120px; }
+    .hero h1{ font-size:2.9rem; }
+
+    .about-wrap{ grid-template-columns:1fr 1fr; gap:48px; }
+    .about-img img{ height:340px; }
+
+    .contact-wrap{ grid-template-columns:1fr 1fr; gap:40px; }
+
+    .footer-grid{ grid-template-columns:1.3fr 1fr 1fr; gap:32px; }
+  }
+
+  /* >= 1024px : desktop */
+  @media (min-width:1024px){
+    .product-grid{ grid-template-columns:repeat(3,1fr); }
+    .features-grid{ grid-template-columns:repeat(4,1fr); }
+    .testimonial-grid{ grid-template-columns:repeat(3,1fr); }
+    .hero h1{ font-size:3.3rem; }
+  }
+
+  @media (min-width:1200px){
+    .product-grid{ grid-template-columns:repeat(4,1fr); }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; scroll-behavior:auto !important; }
+  }
+
+  /* Focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:3px solid var(--kraft);
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="brand" aria-label="Bellikatti Packaging Solutions home">
+      <span class="brand-mark">BP</span>
+      <span class="brand-text">
+        Bellikatti Packaging
+        <small>Solutions LLP</small>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn btn-kraft nav-cta">Get a Quote</a>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="btn btn-navy btn-block" style="margin-top:8px;">Get a Quote</a></li>
+    </ul>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="container hero-inner">
+    <span class="eyebrow" style="color:var(--kraft-light);">Belagavi, Karnataka · Est. 2020</span>
+    <h1>Bellikatti Packaging Solutions LLP</h1>
+    <p class="tagline">Durable, Cost-Effective &amp; Eco-Friendly Packaging Solutions</p>
+    <p class="desc">From pizza boxes to bulk corrugated cartons, we manufacture packaging built for Belagavi's restaurants, bakeries, farms and industries — on time, every time.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-kraft">Get a Quote</a>
+      <a href="tel:+919964505457" class="btn btn-outline">Call +91 99645 05457</a>
+    </div>
+    <div class="hero-badge-row">
+      <span class="hero-badge">✔ Bulk Orders Welcome</span>
+      <span class="hero-badge">✔ Eco-Friendly Materials</span>
+      <span class="hero-badge">✔ Fast Local Delivery</span>
+    </div>
+  </div>
+</section>
+<div class="flute-divider" aria-hidden="true">
+  <svg viewBox="0 0 600 26" preserveAspectRatio="none"><path d="M0,26 Q15,0 30,26 T60,26 T90,26 T120,26 T150,26 T180,26 T210,26 T240,26 T270,26 T300,26 T330,26 T360,26 T390,26 T420,26 T450,26 T480,26 T510,26 T540,26 T570,26 T600,26 L600,26 L0,26 Z" fill="#F7EFE0"/></svg>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section class="section" id="about" style="background:var(--paper);">
+  <div class="container">
+    <div class="about-wrap">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=900&q=60" alt="Corrugated cardboard boxes stacked in a packaging warehouse" loading="lazy">
+        <div class="since-badge"><b>2020</b>Since</div>
+      </div>
+      <div class="about-text">
+        <span class="eyebrow">About Us</span>
+        <h2>Packaging made for how Belagavi does business</h2>
+        <p>Founded in 2020, Bellikatti Packaging Solutions LLP manufactures corrugated boxes, food packaging and custom cartons for restaurants, bakeries, farms and traders across Karnataka. Every box is made in-house at our Kanbargi facility, so we control quality, cost and turnaround from raw board to final delivery.</p>
+        <p>We keep our process simple: durable materials, honest pricing per piece, and a team that answers the phone when you call. Whether it's 500 pizza boxes or a custom mailer carton run, we size the order to fit your business.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRODUCTS ============ -->
+<section class="section" id="products">
+  <div class="container">
+    <span class="eyebrow">What We Make</span>
+    <h2 class="section-title">Our Packaging Range</h2>
+    <p class="section-sub">Standard sizes shown below — every product can be customised in size, board thickness and print. Prices are starting per-piece rates for bulk orders.</p>
+
+    <div class="product-grid">
+
+      <article class="product-card">
+        <img class="product-img" src="https://images.unsplash.com/photo-1601924582970-9238bcb495d9?auto=format&fit=crop&w=500&h=375&q=60" alt="Placeholder image of a printed pizza box" loading="lazy">
+        <div class="product-body">
+          <h3>Pizza Box</h3>
+          <p class="product-desc">Sizes from 7.25" to 12.25". Grease-resistant board, custom printing available.</p>
+          <div class="product-price">₹6 <span>/ piece onwards</span></div>
+          <a href="#contact" class="btn btn-navy btn-block">Enquire</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img class="product-img" src="https://images.unsplash.com/photo-1607166452427-7e4477079cb9?auto=format&fit=crop&w=500&h=375&q=60" alt="Placeholder image of a corrugated mailer box" loading="lazy">
+        <div class="product-body">
+          <h3>Mailer Box</h3>
+          <p class="product-desc">Sizes from 4x4x2" to 15.5x8.5x3.25". Ideal for e-commerce &amp; shipping.</p>
+          <div class="product-price">₹5 <span>/ piece onwards</span></div>
+          <a href="#contact" class="btn btn-navy btn-block">Enquire</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img class="product-img" src="https://images.unsplash.com/photo-1607166452427-7e4477079cb9?auto=format&fit=crop&w=500&h=375&q=60" alt="Placeholder image of a printed corrugated fruit box" loading="lazy">
+        <div class="product-body">
+          <h3>Corrugated Box</h3>
+          <p class="product-desc">Fruit, vegetable &amp; birthday printed options. Heavy-duty multi-ply board.</p>
+          <div class="product-price">₹15 <span>/ piece onwards</span></div>
+          <a href="#contact" class="btn btn-navy btn-block">Enquire</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img class="product-img" src="https://images.unsplash.com/photo-1601924582970-9238bcb495d9?auto=format&fit=crop&w=500&h=375&q=60" alt="Placeholder image of a burger box" loading="lazy">
+        <div class="product-body">
+          <h3>Burger Box</h3>
+          <p class="product-desc">Food-grade, leak-resistant board built for quick-service packaging.</p>
+          <div class="product-price">₹6 <span>/ piece onwards</span></div>
+          <a href="#contact" class="btn btn-navy btn-block">Enquire</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img class="product-img" src="https://images.unsplash.com/photo-1607166452427-7e4477079cb9?auto=format&fit=crop&w=500&h=375&q=60" alt="Placeholder image of a cake box" loading="lazy">
+        <div class="product-body">
+          <h3>Cake Box</h3>
+          <p class="product-desc">Sturdy walls with secure lock base, sized for bakeries of every scale.</p>
+          <div class="product-price">₹9.50 <span>/ piece onwards</span></div>
+          <a href="#contact" class="btn btn-navy btn-block">Enquire</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img class="product-img" src="https://images.unsplash.com/photo-1601924582970-9238bcb495d9?auto=format&fit=crop&w=500&h=375&q=60" alt="Placeholder image of a garlic bread box" loading="lazy">
+        <div class="product-body">
+          <h3>Garlic Bread Box</h3>
+          <p class="product-desc">Compact food-safe carton, ventilated design keeps bread crisp.</p>
+          <div class="product-price">₹6 <span>/ piece onwards</span></div>
+          <a href="#contact" class="btn btn-navy btn-block">Enquire</a>
+        </div>
+      </article>
+
+      <article class="product-card">
+        <img class="product-img" src="https://images.unsplash.com/photo-1607166452427-7e4477079cb9?auto=format&fit=crop&w=500&h=375&q=60" alt="Placeholder image of egg boxes" loading="lazy">
+        <div class="product-body">
+          <h3>Egg Boxes</h3>
+          <p class="product-desc">Available in 6-egg and 12-egg tray formats with secure cell dividers.</p>
+          <div class="product-price">Price on request</div>
+          <a href="#contact" class="btn btn-navy btn-block">Enquire</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<div class="flute-divider" aria-hidden="true">
+  <svg viewBox="0 0 600 26" preserveAspectRatio="none"><path d="M0,0 Q15,26 30,0 T60,0 T90,0 T120,0 T150,0 T180,0 T210,0 T240,0 T270,0 T300,0 T330,0 T360,0 T390,0 T420,0 T450,0 T480,0 T510,0 T540,0 T570,0 T600,0 L600,26 L0,26 Z" fill="#1D4E89"/></svg>
+</div>
+
+<!-- ============ WHY CHOOSE US ============ -->
+<section class="section" style="background:var(--navy); color:var(--white);">
+  <div class="container">
+    <span class="eyebrow" style="color:var(--kraft-light);">Why Choose Us</span>
+    <h2 class="section-title" style="color:var(--white);">Built for businesses that can't afford delays</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,.8);">Four reasons Belagavi's restaurants, bakeries and traders order their packaging from us.</p>
+
+    <div class="features-grid">
+      <div class="feature-card" style="background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.15);">
+        <div class="feature-icon" style="background:var(--kraft);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+        </div>
+        <h3 style="color:var(--white);">Quality Assured</h3>
+        <p style="color:rgba(255,255,255,.75);">Every batch is checked for board strength, print clarity and finish before it leaves our facility.</p>
+      </div>
+
+      <div class="feature-card" style="background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.15);">
+        <div class="feature-icon" style="background:var(--kraft);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+        </div>
+        <h3 style="color:var(--white);">Bulk Orders Welcome</h3>
+        <p style="color:rgba(255,255,255,.75);">From a few hundred pieces to industrial-scale runs, our pricing and capacity scale with your order.</p>
+      </div>
+
+      <div class="feature-card" style="background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.15);">
+        <div class="feature-icon" style="background:var(--kraft);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8 6 6 9 6 13a6 6 0 0012 0c0-4-2-7-6-11z"/></svg>
+        </div>
+        <h3 style="color:var(--white);">Eco-Friendly Materials</h3>
+        <p style="color:rgba(255,255,255,.75);">Recyclable, biodegradable kraft and corrugated board — no plastic laminates, no shortcuts.</p>
+      </div>
+
+      <div class="feature-card" style="background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.15);">
+        <div class="feature-icon" style="background:var(--kraft);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+        </div>
+        <h3 style="color:var(--white);">Fast Delivery</h3>
+        <p style="color:rgba(255,255,255,.75);">Local production out of Kanbargi Industrial Area means shorter lead times across Belagavi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="section" style="background:var(--paper);">
+  <div class="container">
+    <span class="eyebrow">Testimonials</span>
+    <h2 class="section-title">What our customers say</h2>
+    <p class="section-sub">A few words from the restaurants and traders we pack for.</p>
+
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p class="quote">Our pizza boxes come stacked, sturdy and exactly on schedule every single week. Bellikatti has made our packaging one less thing to worry about.</p>
+        <div class="testimonial-author">
+          <div class="avatar">R</div>
+          <div>
+            <div>Ravi Deshpande</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p class="quote">We switched our bakery's cake boxes to Bellikatti and the quality jump was immediate — cleaner print, sturdier base, better price per piece.</p>
+        <div class="testimonial-author">
+          <div class="avatar">S</div>
+          <div>
+            <div>Savita Patil</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <span class="quote-mark">&ldquo;</span>
+        <p class="quote">Bulk corrugated cartons for our fruit exports, delivered on time even during peak season. Straightforward team to work with.</p>
+        <div class="testimonial-author">
+          <div class="avatar">M</div>
+          <div>
+            <div>Mahesh Kulkarni</div>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section" id="contact">
+  <div class="container">
+    <span class="eyebrow">Get In Touch</span>
+    <h2 class="section-title">Request a quote</h2>
+    <p class="section-sub">Tell us what you need and we'll get back with pricing and lead time — or call us directly during business hours.</p>
+
+    <div class="contact-wrap">
+      <div>
+        <div class="contact-info-card">
+          <h3>Contact Details</h3>
+          <div class="info-row">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>1298/B, KIADB, Kanbargi Industrial Area,<br>Belagavi, Karnataka – 590017</div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.12.9.34 1.79.66 2.65a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.43-1.43a2 2 0 012.11-.45c.86.32 1.75.54 2.65.66A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div><a class="phone-link" href="tel:+919964505457">+91 99645 05457</a></div>
+          </div>
+          <div class="info-row">
+            <div class="info-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </div>
+            <div>Mon – Sat, 9:00 AM – 8:00 PM<br>Closed Sunday</div>
+          </div>
+
+          <iframe class="map-frame" height="230" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Bellikatti+Packaging+Solutions,+Kanbargi+Industrial+Area,+Belagavi&output=embed"
+            title="Map showing Bellikatti Packaging Solutions in Kanbargi Industrial Area, Belagavi"></iframe>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h3>Send an Enquiry</h3>
+        <form id="enquiryForm" onsubmit="return false;">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 " required>
+          </div>
+          <div class="field">
+            <label for="product">Product Interested In</label>
+            <select id="product" name="product" required>
+              <option value="" disabled selected>Select a product</option>
+              <option>Pizza Box</option>
+              <option>Mailer Box</option>
+              <option>Corrugated Box</option>
+              <option>Burger Box</option>
+              <option>Cake Box</option>
+              <option>Garlic Bread Box</option>
+              <option>Egg Boxes</option>
+              <option>Other / Custom</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell us the quantity, sizes or any custom requirements..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-kraft btn-block" id="enquirySubmit">Send Enquiry</button>
+          <p class="form-note">This is a demo form — no data is submitted. Call us directly for real enquiries.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-mark">BP</span>
+          <div>
+            <div style="color:var(--white); font-family:'Poppins',sans-serif; font-weight:700;">Bellikatti Packaging</div>
+            <div style="font-size:.8rem; color:var(--kraft-light);">Solutions LLP</div>
+          </div>
+        </div>
+        <p>Durable, cost-effective &amp; eco-friendly packaging solutions, manufactured in Belagavi since 2020.</p>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+          <a href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 01-12.36 7.56L3 20l1.06-5.44A8.5 8.5 0 1121 11.5z"/></svg></a>
+        </div>
+      </div>
+
+      <div>
+        <h4>Business Hours</h4>
+        <p>Monday – Saturday<br>9:00 AM – 8:00 PM</p>
+        <p>Sunday: Closed</p>
+      </div>
+
+      <div>
+        <h4>Visit Us</h4>
+        <address>1298/B, KIADB,<br>Kanbargi Industrial Area,<br>Belagavi, Karnataka – 590017</address>
+        <p style="margin-top:10px;"><a href="tel:+919964505457" style="color:var(--kraft-light); font-weight:600;">+91 99645 05457</a></p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Bellikatti Packaging Solutions LLP. Demo website — all content for prototype purposes.
+  </div>
+</footer>
+
+<!-- ============ MOBILE STICKY BOTTOM BAR ============ -->
+<div class="mobile-sticky-bar" role="navigation" aria-label="Quick contact">
+  <a href="tel:+919964505457" class="btn sticky-call">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.12.9.34 1.79.66 2.65a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.43-1.43a2 2 0 012.11-.45c.86.32 1.75.54 2.65.66A2 2 0 0122 16.92z"/></svg>
+    Call Now
+  </a>
+  <a href="https://wa.me/919964505457" target="_blank" rel="noopener" class="btn sticky-whatsapp">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 01-12.36 7.56L3 20l1.06-5.44A8.5 8.5 0 1121 11.5z"/></svg>
+    WhatsApp
+  </a>
+</div>
+
+<script>
+  // Hamburger menu toggle
+  var hamburgerBtn = document.getElementById('hamburgerBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+
+  hamburgerBtn.addEventListener('click', function(){
+    var isOpen = mobileMenu.classList.toggle('open');
+    hamburgerBtn.classList.toggle('open', isOpen);
+    hamburgerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  // Close mobile menu when a link is tapped
+  mobileMenu.querySelectorAll('a').forEach(function(link){
+    link.addEventListener('click', function(){
+      mobileMenu.classList.remove('open');
+      hamburgerBtn.classList.remove('open');
+      hamburgerBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Demo enquiry form: fake submit confirmation
+  var form = document.getElementById('enquiryForm');
+  var submitBtn = document.getElementById('enquirySubmit');
+  form.addEventListener('submit', function(){
+    submitBtn.textContent = 'Enquiry Sent ✓';
+    submitBtn.disabled = true;
+    setTimeout(function(){
+      submitBtn.textContent = 'Send Enquiry';
+      submitBtn.disabled = false;
+      form.reset();
+    }, 2500);
+  });
+</script>
+
+</body>
+</html>
